@@ -165,8 +165,17 @@ nav a:hover{color:var(--red)}
 .run .bike .spin{opacity:var(--s)}
 .streaks i{position:absolute;right:0;width:46vw;height:3px;background:#fff;opacity:calc(var(--spin,0)*.85);transform-origin:100% 50%;transform:translateX(var(--sx,0)) scaleX(var(--spin,0))}
 .streaks i:nth-child(1){top:30%;--sx:-52vw}.streaks i:nth-child(2){top:41%;--sx:-8vw;height:2px}.streaks i:nth-child(3){top:52%;--sx:-38vw;height:5px}.streaks i:nth-child(4){top:63%;--sx:-60vw;height:2px}.streaks i:nth-child(5){top:71%;--sx:-18vw}
-.facts{list-style:none;position:absolute;left:max(20px,calc((100vw - 1240px)/2));right:max(20px,calc((100vw - 1240px)/2));bottom:4.5%;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:15px;line-height:1.35}
+.facts{list-style:none;position:absolute;left:max(20px,calc((100vw - 1240px)/2));right:max(76px,calc((100vw - 1240px)/2));bottom:4.5%;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:15px;line-height:1.35}
 .facts b{display:block;font:900 clamp(30px,4.6vw,60px)/.95 "Archivo X",sans-serif;font-stretch:62%;text-transform:uppercase;word-spacing:.1em}
+/* sound button */
+#sound{position:fixed;z-index:30;right:14px;bottom:14px;width:44px;height:44px;border:0;background:var(--panel);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:3px;clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
+#sound:hover{background:#2C2E33}
+#sound:focus-visible{outline:3px solid #fff;outline-offset:-6px}
+#sound i{width:3px;height:18px;background:#fff;transform:scaleY(.2);transition:transform .2s}
+#sound[aria-pressed=true] i{background:#FF5562;animation:eq .86s ease-in-out infinite alternate}
+#sound[aria-pressed=true] i:nth-child(2){animation-duration:.43s}#sound[aria-pressed=true] i:nth-child(3){animation-duration:.64s}#sound[aria-pressed=true] i:nth-child(4){animation-duration:.52s}
+@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){#sound[aria-pressed=true] i{animation:none;transform:scaleY(.8)}}
 #gear{background:var(--bg)}
 .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(40px,6vw,80px)}
 .kit canvas{display:block;width:100%;aspect-ratio:1;background:var(--soft);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px))}
@@ -192,7 +201,7 @@ nav a:hover{color:var(--red)}
   .front .copy{width:auto;right:20px;bottom:11%}
   .run .name{top:20%}
   .run .bike,.run .road{bottom:34%}
-  .facts{bottom:13%}
+  .facts{bottom:13%;right:20px}
   .streaks i:nth-child(1){top:44%}.streaks i:nth-child(5){top:58%}
   .corner,.kit{grid-template-columns:minmax(0,1fr)}
   .rows li{grid-template-columns:1fr auto;gap:4px 16px}

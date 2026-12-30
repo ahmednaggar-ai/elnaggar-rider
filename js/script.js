@@ -275,6 +275,8 @@ const PROFILE={
   links:{Instagram:'',YouTube:'',Email:''},   /* e.g. Instagram:'https://instagram.com/yourname', Email:'mailto:you@example.com' */
   /* the Race results section appears once you add a real result, e.g. {name:'Event name',place:'Circuit',date:'2026',result:'P3'} */
   races:[],
+  /* put your song at this path and it plays; until then the built-in track does. Publish only music you have the rights to */
+  music:'assets/music.mp3',
   tracks:[
     {name:'Mugello',place:'Italy',km:5.245,turns:15},
     {name:'Assen',place:'Netherlands',km:4.542,turns:18},
@@ -362,8 +364,9 @@ if(!still){
     const stopped=cur>.38&&cur<BURN+.02;if(stopped!==stick.classList.contains('stop')){stick.classList.toggle('stop',stopped);if(stopped)sweep=now+150}
     let band=(mx+1)/2,a=stopped?.8:0;if(sweep){const q=(now-sweep)/1100;if(q<0)a=0;else if(q<1){band=q;a=1}else sweep=null}
     drawSheen(band,a);drawSmoke(dt,Math.max(burn*(cur<=GO?1:0),launch)*62,x);
+    if(window.rideSound){const here=cur>.03&&cur<.97?1:0;window.rideSound(spin,here*(1-clamp(Math.abs(x)/innerWidth-.3)),x/innerWidth*1.3,launch>.02?'launch':burn>.3&&cur<=GO?'burn':'coast')}
     const busy=fw!==fq||cur!==want||sweep||puffs.length||burn||Math.abs(v)>2||Math.abs(dive)>.01||Math.abs(tmx-mx)+Math.abs(tmy-my)>.004;
-    if(busy)requestAnimationFrame(ride);else{on=false;v=dive=0;S.setProperty('--spin',0);S.setProperty('--spin-r',0);S.setProperty('--dive','0deg')}}
+    if(busy)requestAnimationFrame(ride);else{on=false;v=dive=0;if(window.rideSound)window.rideSound(0,cur>.03&&cur<.97?1:0,0);S.setProperty('--spin',0);S.setProperty('--spin-r',0);S.setProperty('--dive','0deg')}}
   const wake=()=>{if(!on){on=true;bt=performance.now();requestAnimationFrame(ride)}};
   const bikeScroll=()=>{const vh=innerHeight,f=pinWrap.getBoundingClientRect(),r=runEl.getBoundingClientRect();
     const q=clamp(-f.top/(f.height-vh)),p=clamp((vh*.1-r.top)/(r.height-vh*.9));lastScroll=performance.now();
