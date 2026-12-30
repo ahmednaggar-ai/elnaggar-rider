@@ -48,7 +48,7 @@
 
   <header>
     <a class="logo rv" href="./" aria-label="Home"><i></i><i></i><i></i></a>
-    <nav class="rv" aria-label="Primary"><a href="#gear">Gear</a><a href="#tracks">Tracks</a><a href="#contact">Contact</a></nav>
+    <nav class="rv" aria-label="Primary"><a href="#bike">Bike</a><a href="#gear">Gear</a><a href="#tracks">Tracks</a><a href="#contact">Contact</a></nav>
   </header>
 
   <section class="card rv" aria-label="Intro">
@@ -80,6 +80,39 @@
         <li><button type="button" data-t=".39"><b>Apex</b>Knee out, inside kerb, slowest point of the corner. Look for the exit.</button></li>
         <li><button type="button" data-t=".74"><b>Drive</b>Stand it up, open the throttle and use every metre of the track.</button></li>
       </ol>
+    </div>
+  </section>
+
+  <section id="bike" aria-labelledby="h-bike">
+    <div class="front"><div class="pin">
+      <div class="shot"><div class="cam">
+        <img src="assets/bike-front.webp" width="2000" height="1333" alt="White and black BMW S 1000 RR seen from the front with its headlights on">
+        <i class="dim"></i><i class="dim off"></i>
+      </div></div>
+      <div class="copy">
+        <h2 id="h-bike">My bike</h2>
+        <p class="lead">BMW S 1000 RR, white and black. Lights on, visor down.</p>
+      </div>
+      <i class="flood"></i><i class="flood red"></i>
+    </div></div>
+    <div class="run" id="run">
+      <div class="stick">
+        <div class="name" aria-hidden="true">S1000RR</div>
+        <div class="streaks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="road"></div>
+        <canvas id="smoke" aria-hidden="true"></canvas>
+        <div class="bike" id="bikeSide"><div class="tilt">
+          <!-- rear and front halves, so each wheel can spin on its own -->
+          <div class="half rear"><img src="assets/bike-still.webp" width="1800" height="1044" alt="BMW S 1000 RR from the right side"><img class="spin" src="assets/bike-spin.webp" width="1800" height="1044" alt=""></div>
+          <div class="half"><img src="assets/bike-still.webp" width="1800" height="1044" alt=""><img class="spin" src="assets/bike-spin.webp" width="1800" height="1044" alt=""></div>
+          <canvas id="sheen" width="900" height="522" aria-hidden="true"></canvas>
+        </div></div>
+        <ul class="facts">
+          <li><b>999 cc</b>Inline four</li>
+          <li><b>210 hp</b>At 13,750 rpm</li>
+          <li><b>197 kg</b>Ready to ride</li>
+        </ul>
+      </div>
     </div>
   </section>
 

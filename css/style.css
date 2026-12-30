@@ -139,6 +139,34 @@ nav a:hover{color:var(--red)}
 .corner button b{display:block;font:900 34px/1 "Archivo X",sans-serif;font-stretch:62%;text-transform:uppercase;margin-bottom:6px;transition:color .2s}
 .corner button:hover,.corner button[aria-pressed=true]{color:#fff}
 .corner button[aria-pressed=true] b{color:#FF5562}
+#page #bike{padding:0;background:#0B0B0D;color:#fff}
+.front{position:relative}
+.front .pin{position:relative;height:100vh;height:100svh;overflow:hidden}
+.front .cam{position:absolute;inset:0;transform-origin:56.1% 41%}
+.front .flood{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--lx,50%) var(--ly,50%),#fff calc(var(--glow,0px)*.3),rgba(255,255,255,.55) calc(var(--glow,0px)*.5),rgba(255,255,255,0) var(--glow,0px))}
+.front .flood.red{background:var(--red);opacity:var(--red-in,0)}
+.front .shot{position:absolute;left:50%;top:50%;width:max(100vw,150vh);width:max(100vw,150svh);aspect-ratio:3/2;transform:translate(-50%,-50%)}
+.front img,.front .dim{position:absolute;inset:0;width:100%;height:100%}
+.front .dim{background:#08080A;opacity:0}
+/* everything but the two headlights */
+.front .dim:not(.off){-webkit-mask:radial-gradient(ellipse 5% 5.5% at 43.7% 41%,transparent 45%,#000),radial-gradient(ellipse 5% 5.5% at 56.1% 41%,transparent 45%,#000);-webkit-mask-composite:source-in;mask:radial-gradient(ellipse 5% 5.5% at 43.7% 41%,transparent 45%,#000),radial-gradient(ellipse 5% 5.5% at 56.1% 41%,transparent 45%,#000);mask-composite:intersect}
+.front .copy{position:absolute;left:max(20px,calc((100vw - 1240px)/2));bottom:clamp(40px,8vh,90px);width:min(300px,24vw);opacity:var(--copy,1)}
+.front .lead{margin-top:20px;color:#D3D5D9}
+.run{background:var(--red)}
+.stick{position:relative;height:100vh;height:100svh;overflow:hidden}
+.run .name{position:absolute;left:50%;top:9%;transform:translate(calc(-50% + var(--mx,0)*-16px),calc(var(--my,0)*-8px));font:900 min(31vw,62vh)/.8 "Archivo X",sans-serif;font-stretch:62%;letter-spacing:-.012em;color:var(--ink);white-space:nowrap}
+.run .road{position:absolute;left:0;right:0;bottom:19%;height:3px;background:var(--ink)}
+.run .bike{position:absolute;left:50%;bottom:19%;width:min(1060px,92vw,112vh);aspect-ratio:1800/1044;margin-bottom:-.4%;transform:translateX(calc(-50% + var(--x,0px) + var(--mx,0)*10px))}
+.run .tilt{position:absolute;inset:0;transform:rotate(var(--dive,0deg));transform-origin:85% 98%}
+.run .half{position:absolute;inset:0;isolation:isolate;clip-path:inset(-5% -5% -5% 49.9%);--s:var(--spin,0)}
+.run .half.rear{clip-path:inset(-5% 50% -5% -5%);--s:var(--spin-r,0)}
+#sheen,#smoke{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.run .bike img{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:plus-lighter;opacity:calc(1 - var(--s))}
+.run .bike .spin{opacity:var(--s)}
+.streaks i{position:absolute;right:0;width:46vw;height:3px;background:#fff;opacity:calc(var(--spin,0)*.85);transform-origin:100% 50%;transform:translateX(var(--sx,0)) scaleX(var(--spin,0))}
+.streaks i:nth-child(1){top:30%;--sx:-52vw}.streaks i:nth-child(2){top:41%;--sx:-8vw;height:2px}.streaks i:nth-child(3){top:52%;--sx:-38vw;height:5px}.streaks i:nth-child(4){top:63%;--sx:-60vw;height:2px}.streaks i:nth-child(5){top:71%;--sx:-18vw}
+.facts{list-style:none;position:absolute;left:max(20px,calc((100vw - 1240px)/2));right:max(20px,calc((100vw - 1240px)/2));bottom:4.5%;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:15px;line-height:1.35}
+.facts b{display:block;font:900 clamp(30px,4.6vw,60px)/.95 "Archivo X",sans-serif;font-stretch:62%;text-transform:uppercase;word-spacing:.1em}
 #gear{background:var(--bg)}
 .kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,44px);margin-top:clamp(40px,6vw,80px)}
 .kit canvas{display:block;width:100%;aspect-ratio:1;background:var(--soft);clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px))}
@@ -160,6 +188,12 @@ nav a:hover{color:var(--red)}
 #contact .lead{margin-top:28px;font-size:19px;font-weight:600}
 #contact .top{color:#fff;font-weight:600;align-self:flex-start;padding:8px 0}
 @media (max-width:760px){
+  .front .shot{width:165vw;top:40%;-webkit-mask:linear-gradient(transparent,#000 14%,#000 84%,transparent);mask:linear-gradient(transparent,#000 14%,#000 84%,transparent)}
+  .front .copy{width:auto;right:20px;bottom:11%}
+  .run .name{top:20%}
+  .run .bike,.run .road{bottom:34%}
+  .facts{bottom:13%}
+  .streaks i:nth-child(1){top:44%}.streaks i:nth-child(5){top:58%}
   .corner,.kit{grid-template-columns:minmax(0,1fr)}
   .rows li{grid-template-columns:1fr auto;gap:4px 16px}
   .rows li b{grid-column:1/-1}
@@ -178,6 +212,17 @@ nav a:hover{color:var(--red)}
 .motion .kit canvas{clip-path:polygon(0 0,0 0,0 36px,0 100%,0 100%,0 calc(100% - 36px));transition:clip-path .9s cubic-bezier(.7,0,.15,1)}
 .motion .kit .in canvas{clip-path:polygon(0 0,calc(100% - 36px) 0,100% 36px,100% 100%,36px 100%,0 calc(100% - 36px))}
 .motion .kit article:nth-child(2) canvas{transition-delay:.14s}
+.motion .front .dim{opacity:.96}
+.motion .front.in .dim{opacity:0;transition:opacity 1.5s cubic-bezier(.4,0,.2,1) 1.15s}
+.motion .front.in .off{animation:lamps .75s .3s both;transition:none}
+@keyframes lamps{0%,18%,34%{opacity:.96}10%{opacity:.3}26%{opacity:.1}44%{opacity:.7}60%,100%{opacity:0}}
+.motion .front{height:230vh}
+.motion .run{height:380vh}
+.motion .front .pin,.motion .stick{position:sticky;top:0}
+.motion .facts li{transform:translateY(24px);opacity:0;transition:transform .45s cubic-bezier(.16,.9,.22,1),opacity .3s}
+.motion .stick.stop .facts li{transform:none;opacity:1}
+.motion .stick.stop .facts li:nth-child(2){transition-delay:.08s}
+.motion .stick.stop .facts li:nth-child(3){transition-delay:.16s}
 .rows li{position:relative;isolation:isolate;transition:color .2s}
 .rows li::before{content:"";position:absolute;z-index:-1;inset:0 -20px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .rows li>*{transition:transform .35s cubic-bezier(.2,.8,.2,1)}

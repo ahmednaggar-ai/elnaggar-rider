@@ -311,7 +311,66 @@ if(!still){
     ws.forEach((t,i)=>{const w=document.createElement('span'),n=document.createElement('i');w.className='w';n.textContent=t;n.style.setProperty('--i',i);w.append(n);h.append(w,' ')})});
   root.classList.add('motion');
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);e.target.classList.add('in');setTimeout(()=>e.target.classList.add('set'),900)}),{rootMargin:'0px 0px -12% 0px'});
-  document.querySelectorAll('#page h2,.kit article,.rows li').forEach(e=>io.observe(e));
+  document.querySelectorAll('#page h2,.front,.kit article,.rows li').forEach(e=>io.observe(e));
+  /* ---------- bike ----------
+     front: scroll pushes the camera into a headlight until its light floods the screen red
+     side:  rides in, brakes to a stop, burns out on the rear wheel, launches. Blur, dive and smoke follow the real motion */
+  const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lerp=(dt,t)=>1-Math.exp(-dt/t);
+  const pinWrap=document.querySelector('.front'),pin=pinWrap.querySelector('.pin'),shot=pin.querySelector('.shot'),cam=pin.querySelector('.cam');
+  const runEl=$('run'),stick=runEl.querySelector('.stick'),bike=$('bikeSide'),sheen=$('sheen'),smoke=$('smoke');
+  const sx=sheen.getContext('2d'),kx=smoke.getContext('2d'),body=bike.querySelector('img');
+  const LAMP=[.561,.41],HOLD=.42,BURN=.7,GO=.8;
+  let fq=0,fw=0,cur=0,want=0,bx=null,v=0,dive=0,mx=0,my=0,tmx=0,tmy=0,sweep=null,on=false,bt=0,lastScroll=0,puffs=[],debt=0;
+
+  const drawFront=()=>{const z=clamp((fq-.12)/.88),w=shot.offsetWidth,h=shot.offsetHeight,W=pin.offsetWidth,H=pin.offsetHeight;
+    const lx=shot.offsetLeft-w/2+w*LAMP[0],ly=shot.offsetTop-h/2+h*LAMP[1],e=z*z*(3-2*z),dx=(W/2-lx)*e,dy=(H/2-ly)*e;
+    cam.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) perspective(1400px) rotateY(${(mx*5*(1-e)).toFixed(2)}deg) rotateX(${(-my*3*(1-e)).toFixed(2)}deg) scale(${(1.03+4.2*Math.pow(z,2.4)).toFixed(3)})`;
+    /* the lamp glows outward, washes the screen white, then cools to the red of the next scene */
+    const P=pin.style,R=Math.hypot(W,H)*1.5;P.setProperty('--lx',(lx+dx).toFixed(0)+'px');P.setProperty('--ly',(ly+dy).toFixed(0)+'px');
+    P.setProperty('--glow',(R*Math.pow(clamp((z-.3)/.5),2.2)).toFixed(0)+'px');P.setProperty('--red-in',clamp((z-.76)/.2).toFixed(3));
+    pin.style.setProperty('--copy',(1-clamp(z/.3)).toFixed(3))};
+
+  const place=p=>{const far=innerWidth/2+bike.offsetWidth/2+60;
+    if(p<HOLD)return -far*Math.pow(1-p/HOLD,2);if(p>GO)return far*Math.pow((p-GO)/(1-GO),2);return 0};
+
+  /* light band over the bodywork, clipped to the bike's own shape */
+  function drawSheen(pos,a){const w=sheen.width,h=sheen.height;sx.globalCompositeOperation='source-over';sx.clearRect(0,0,w,h);if(a<.01||!body.complete)return;
+    const c=pos*w*1.5-w*.25,g=sx.createLinearGradient(c-w*.09,0,c+w*.09,h*.22);
+    g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,'+(.36*a).toFixed(3)+')');g.addColorStop(1,'rgba(255,255,255,0)');
+    sx.fillStyle=g;sx.fillRect(0,0,w,h);sx.globalCompositeOperation='destination-in';sx.drawImage(body,0,0,w,h)}
+
+  const puff=document.createElement('canvas');puff.width=puff.height=128;{const p=puff.getContext('2d');
+    for(let i=0;i<16;i++){const A=i*2.4,d=6+i*1.9,r=16+(i*7%13),X=64+Math.cos(A)*d,Y=64+Math.sin(A)*d,g=p.createRadialGradient(X,Y,0,X,Y,r);
+      g.addColorStop(0,'rgba(255,248,248,.17)');g.addColorStop(1,'rgba(255,248,248,0)');p.fillStyle=g;p.fillRect(0,0,128,128)}}
+  function drawSmoke(dt,rate,x){const w=smoke.offsetWidth,h=smoke.offsetHeight;if(smoke.width!==w||smoke.height!==h){smoke.width=w;smoke.height=h}
+    const bw=bike.offsetWidth,wx=w/2+x-bw/2+bw*.16,wy=bike.offsetTop+bike.offsetHeight*.98,u=bw/1000;
+    debt=rate?debt+rate*dt:0;while(debt>1){debt--;if(puffs.length<150)puffs.push({x:wx+(Math.random()-.3)*40*u,y:wy-Math.random()*14*u,vx:-(60+Math.random()*620)*u,vy:-(10+Math.random()*190)*u,r:(14+Math.random()*34)*u,t:0,l:.8+Math.random()*1.5,a:Math.random()*6.3,w:(Math.random()-.5)*2.4})}
+    kx.clearRect(0,0,w,h);puffs=puffs.filter(p=>(p.t+=dt)<p.l);
+    for(const p of puffs){const q=p.t/p.l;p.vx*=1-1.5*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const r=p.r*(1+q*4);kx.globalAlpha=Math.min(1,q*10)*(1-q)*.75;kx.setTransform(1,0,0,1,p.x,Math.min(p.y,wy-r*.35));kx.rotate(p.a+p.w*p.t);kx.drawImage(puff,-r,-r,r*2,r*2)}kx.setTransform(1,0,0,1,0,0);kx.globalAlpha=1}
+
+  function ride(now){const dt=clamp(now-bt,1,50)/1000;bt=now;
+    mx+=(tmx-mx)*lerp(dt,.14);my+=(tmy-my)*lerp(dt,.14);
+    fq+=(fw-fq)*lerp(dt,.09);if(Math.abs(fw-fq)<.0004)fq=fw;drawFront();
+    cur+=(want-cur)*lerp(dt,.16);if(Math.abs(want-cur)<.0004)cur=want;
+    const x=place(cur),nv=bx===null?0:(x-bx)/dt,acc=(nv-v)/dt;bx=x;v+=(nv-v)*Math.min(1,dt*12);
+    dive+=(clamp(-acc/2600,-1.6,1.6)-dive)*Math.min(1,dt*9);
+    const spin=clamp(Math.abs(v)/(innerWidth*.45)),fresh=now-lastScroll<2500;
+    const burn=fresh?clamp((cur-BURN)/.04)*(cur<GO+.1?1:0):0,launch=cur>GO&&v>0?clamp(1-(cur-GO)/.16):0;
+    const S=stick.style,shake=burn&&cur<=GO?(Math.random()-.5)*2.4*burn:0;
+    S.setProperty('--x',(x+shake).toFixed(1)+'px');S.setProperty('--spin',spin.toFixed(3));S.setProperty('--spin-r',Math.max(spin,burn).toFixed(3));S.setProperty('--dive',dive.toFixed(3)+'deg');
+    S.setProperty('--mx',mx.toFixed(3));S.setProperty('--my',my.toFixed(3));
+    const stopped=cur>.38&&cur<BURN+.02;if(stopped!==stick.classList.contains('stop')){stick.classList.toggle('stop',stopped);if(stopped)sweep=now+150}
+    let band=(mx+1)/2,a=stopped?.8:0;if(sweep){const q=(now-sweep)/1100;if(q<0)a=0;else if(q<1){band=q;a=1}else sweep=null}
+    drawSheen(band,a);drawSmoke(dt,Math.max(burn*(cur<=GO?1:0),launch)*62,x);
+    const busy=fw!==fq||cur!==want||sweep||puffs.length||burn||Math.abs(v)>2||Math.abs(dive)>.01||Math.abs(tmx-mx)+Math.abs(tmy-my)>.004;
+    if(busy)requestAnimationFrame(ride);else{on=false;v=dive=0;S.setProperty('--spin',0);S.setProperty('--spin-r',0);S.setProperty('--dive','0deg')}}
+  const wake=()=>{if(!on){on=true;bt=performance.now();requestAnimationFrame(ride)}};
+  const bikeScroll=()=>{const vh=innerHeight,f=pinWrap.getBoundingClientRect(),r=runEl.getBoundingClientRect();
+    const q=clamp(-f.top/(f.height-vh)),p=clamp((vh*.1-r.top)/(r.height-vh*.9));lastScroll=performance.now();
+    if(q!==fw||p!==want||bx===null){fw=q;want=p;wake()}};
+  addEventListener('scroll',bikeScroll,{passive:true});addEventListener('resize',()=>{bx=null;bikeScroll()});bikeScroll();
+  $('bike').addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;tmx=e.clientX/innerWidth*2-1;tmy=e.clientY/innerHeight*2-1;wake()});
+  $('bike').addEventListener('pointerleave',()=>{tmx=tmy=0;wake()});
   const svg=line.ownerSVGElement;let tick=false;
   const onScroll=()=>{tick=false;const vh=innerHeight;
     if(scrollY<vh*1.1)root.style.setProperty('--split',(Math.min(1,scrollY/vh)*420).toFixed(1));
